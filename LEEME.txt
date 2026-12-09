@@ -1,0 +1,30 @@
+GUITAR COACH v1.9 — cómo instalarla
+
+QUÉ HAY EN CADA ZIP
+- "Guitar Coach - GitHub.zip": SOLO la app (index.html, sw.js, manifest.json, iconos y la carpeta sonidos). Sin contenido de cursos ni mp3: es lo único que va a GitHub.
+- "Guitar Coach - All Data.zip": TODOS tus datos (no va a GitHub). Dentro: data/*.json (licks, arpegios y estudios transcritos) y jam/ (jamming.json + los 48 mp3 completos, sin editar).
+
+INSTALAR
+1. Sube a tu repositorio de GitHub Pages el contenido de "Guitar Coach - GitHub.zip" (los archivos y la carpeta sonidos, tal cual).
+2. En el iPad abre la página en Safari → Compartir → "Añadir a pantalla de inicio".
+3. Abre la app → tarjeta "Datos" → elige "Guitar Coach - All Data.zip" (una sola vez). Se guarda todo en el iPad y funciona sin internet.
+   Si ves una versión antigua, cierra la app y ábrela otra vez.
+
+QUÉ TRAE (860 elementos + 48 temas)
+- Licks (326): 10 R&B Pop Licks (42 frases), 20 Sax Inspired Funky Lines (20), Lari Basilio 20 Soulful Groovy Licks (43), 20 Modern Uplifting Licks 01–03 (221). Los licks largos van partidos en frases encadenadas.
+- Acordes (263, generados): tríadas, Drop 2, Drop 3, CAGED, extensiones y "acordes de la tonalidad"; en los 12 tonos con "Tocar en".
+- Arpegios (271): Mateus ASATONICS (40), Andy Timmons Electric Expression (77, Concepts 1–15 y 17), The Rock Arpeggio Roadmap (39: 20 licks + 2 solos en frases encadenadas), Modern Arpeggios de Will Johnson (27 ejercicios y estudios), 3 ejercicios originales y 85 arpegios generados (17 tipos × 5 posiciones).
+- Jamming (48 temas): tempo, tonalidad y primer tiempo calculados del audio (si el nombre del archivo traía tono o BPM se usa ese). Los que se calcularon solos van marcados como estimados: ajústalos en la app si notas algo raro.
+
+TÉCNICAS QUE SUENAN Y SE VEN EN LA TAB
+h, p, slides, bends (curvas, prebend, release), vibrato, adornos, notas muertas (x), armónicos naturales, tocados (T.H.) y de púa (P.H.), tapping (T), trinos (tr), mordentes, palm mute (P.M.), rasgueo/arpegiado, "let ring" (notas que siguen sonando), swing.
+
+IMPORTANTE
+- Regla de las transcripciones: no se simplifica ni se quita ninguna nota. Lo que no se veía claro en la partitura está explicado en "Dudas" en cada ejercicio: compruébalo de oído con el audio original.
+- Pendiente (cuando tú digas): corregir las simplificaciones antiguas anotadas en ESTADO.md (ASATONICS 03-5, 04-2, 04-3 y algunos licks de Sax/Lari/Uplifting).
+- Botón ⚑ "Suena raro": marca lo que no te cuadre y luego "Exportar marcas" para revisarlo.
+
+NOVEDADES v1.9
+- Nuevos: Andy Timmons (Concepts 1–15 y 17), Rock Arpeggio Roadmap completo, Modern Arpeggios completo, Jamming con los 48 temas analizados.
+- Pestaña Acordes generada por código y 85 arpegios generados en la pestaña Arpegios.
+- Nuevas técnicas: armónico de púa (P.H.), armónico tocado a cualquier distancia, tapping, trinos.
