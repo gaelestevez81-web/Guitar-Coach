@@ -1,4 +1,4 @@
-GUITAR COACH v1.9 — cómo instalarla
+GUITAR COACH v1.9.2 — cómo instalarla
 
 QUÉ HAY EN CADA ZIP
 - "Guitar Coach - GitHub.zip": SOLO la app (index.html, sw.js, manifest.json, iconos y la carpeta sonidos). Sin contenido de cursos ni mp3: es lo único que va a GitHub.
@@ -17,12 +17,17 @@ QUÉ TRAE (860 elementos + 48 temas)
 - Jamming (48 temas): tempo, tonalidad y primer tiempo calculados del audio (si el nombre del archivo traía tono o BPM se usa ese). Los que se calcularon solos van marcados como estimados: ajústalos en la app si notas algo raro.
 
 TÉCNICAS QUE SUENAN Y SE VEN EN LA TAB
-h, p, slides, bends (curvas, prebend, release), vibrato, adornos, notas muertas (x), armónicos naturales, tocados (T.H.) y de púa (P.H.), tapping (T), trinos (tr), mordentes, palm mute (P.M.), rasgueo/arpegiado, "let ring" (notas que siguen sonando), swing.
+h, p, slides, bends (curvas, prebend, release), vibrato, adornos (también ligados desde la nota anterior), notas ligadas entre frases (entre paréntesis), notas muertas (x), armónicos naturales, tocados (T.H.) y de púa (P.H.), tapping (T), trinos (tr), mordentes, palm mute (P.M.), rasgueo/arpegiado, "let ring" (notas que siguen sonando), swing.
 
 IMPORTANTE
 - Regla de las transcripciones: no se simplifica ni se quita ninguna nota. Lo que no se veía claro en la partitura está explicado en "Dudas" en cada ejercicio: compruébalo de oído con el audio original.
-- Pendiente (cuando tú digas): corregir las simplificaciones antiguas anotadas en ESTADO.md (ASATONICS 03-5, 04-2, 04-3 y algunos licks de Sax/Lari/Uplifting).
+- Ya no queda ninguna simplificación: todo lo que antes se había aproximado (bends con release, tapping, notas ligadas entre frases, adornos en double stops, anacrusas, compases de 3/4, 5/4 y 6/8…) está escrito como en el original.
 - Botón ⚑ "Suena raro": marca lo que no te cuadre y luego "Exportar marcas" para revisarlo.
+
+NOVEDADES v1.9.2
+- Corregidas todas las simplificaciones antiguas: ASATONICS 03-5, 04-2 y 04-3 (dos voces: el Mi grave sigue sonando), Sax (8 licks), Lari (22 frases) y Uplifting (todas las marcadas).
+- Compases reales: los licks en 6/8 y los que alternan 3/4 y 5/4 se ven con sus barras y su cifra de compás originales.
+- Nuevas técnicas en la app: adornos ligados desde la nota anterior, mordentes y notas ligadas que vienen de la frase anterior.
 
 NOVEDADES v1.9
 - Nuevos: Andy Timmons (Concepts 1–15 y 17), Rock Arpeggio Roadmap completo, Modern Arpeggios completo, Jamming con los 48 temas analizados.

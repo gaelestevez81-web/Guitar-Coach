@@ -352,13 +352,14 @@ function buildVoices(notes){
   const prev=last[s];const leg=t.sl&&prev&&prev.end>=b-0.3;const soft=(t.h||t.p||t.tap)&&prev&&prev.end>=b-0.3;
   let v;
   if(leg){v=prev;const c=(m-v.base)*100;if(t.sl){const g=Math.min(.12,(b-v.lastB)*.5);v.pts.push([b-g,null,'set'],[b,c,'lin'])}else v.pts.push([b,c,'set']);v.end=b+d;v.idx.push(i)}
-  else{if(prev&&prev.end>b)prev.end=Math.max(prev.t0+.05,b);const gb=t.g!=null&&t.gt!=='sl'?.09:0;v={s,base:m,t0:b,end:b+d,pts:[],vib:[],idx:[i],ghost:!!t.x,harm:!!(t.harm||t.th||t.ph),acc:!!t.acc,soft:soft,gh:!!t.gh,pm:!!t.pm};
-   if(t.g!=null){const gm=OPEN[s-1]+t.g;if(t.gt==='sl'){v.base=gm;v.t0=b-.09;v.pts.push([b-.05,0,'set'],[b,(m-gm)*100,'lin'])}
-    else{V.push({s,base:gm,t0:b-gb,end:b,pts:[],vib:[],idx:[],gr:1});if(t.gt!=='pick')v.soft=true}}
+  else{if(prev&&prev.end>b)prev.end=Math.max(prev.t0+.05,b);const gb=t.g!=null&&t.gt!=='sl'?.09:0;v={s,base:m,t0:b,end:b+d,pts:[],vib:[],idx:[i],ghost:!!t.x,harm:!!(t.harm||t.th||t.ph),acc:!!t.acc,soft:soft||!!t.tie,gh:!!t.gh,pm:!!t.pm};
+   if(t.g!=null){const gm=OPEN[s-1]+t.g;if(t.gt==='sl'){v.base=gm;v.t0=b-.09;if(t.gin)v.soft=true;v.pts.push([b-.05,0,'set'],[b,(m-gm)*100,'lin'])}
+    else{V.push({s,base:gm,t0:b-gb,end:b,pts:[],vib:[],idx:[],gr:1,soft:!!t.gin});if(t.gt!=='pick')v.soft=true}}
    else if(t.sli){v.base=m-t.sli;v.pts.push([b+Math.min(.12,d*.4),t.sli*100,'lin'])}
    else if(t.pb){v.pts.push([b,t.pb*100,'set'])}
    V.push(v)}
   const cur=(m-v.base)*100;v.lastB=b;
+  if(t.mord){const md=Math.min(.08,d*.25);v.pts.push([b+md,cur+200,'set'],[b+2*md,cur,'set'])}
   if(t.pb&&leg)v.pts.push([b,cur+t.pb*100,'set']);
   if(t.b){const bt=b+d*(t.bt??.12),bd=Math.max(.1,Math.min(.35,d*.4));v.pts.push([bt,cur,'set'],[bt+bd,cur+t.b*100,'lin'])}
   if(t.r!=null){const rt=b+(t.rt!=null?d*t.rt:Math.max(.05,d*.15));v.pts.push([rt,cur+(t.pb||t.b||0)*100,'set'],[rt+Math.max(.1,d*.4),cur+t.r*100,'lin'])}
@@ -465,20 +466,23 @@ function drawFB(force,active=[],pos=0){
 
 // ---------- tablatura ----------
 const tab=$('tab');let TW=1000;
-const len=()=>(st.item.bars||2)*(st.item.time?.[0]||4);
+const SIG=i=>{const it=st.item,m=it?.meter;return m?m[i%m.length]:[it?.time?.[0]||4,it?.time?.[1]||4]};
+const BS=()=>{const n=st.item?.bars||2,r=[0];for(let i=0;i<n;i++){const g=SIG(i);r.push(r[i]+g[0]*4/g[1])}return r};
+const len=()=>BS()[(st.item.bars||2)];
+const isBarB=b=>BS().some(x=>Math.abs(x-b)<1e-6);
 // tablatura: 2 compases por página, espaciado elástico (cada número tiene su sitio)
 let TP=[[0,60],[8,940]];const PB=2;
 const BAMT={0.5:'¼',1:'½',1.5:'¾',2:'1',3:'1½',4:'2'};
 const ty=s=>86+(s-1)*20;
 function tx(b){const P=TP;if(b<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(b<=P[i][0]+1e-9){const[a0,x0]=P[i-1],[a1,x1]=P[i];return a1===a0?x1:x0+(b-a0)/(a1-a0)*(x1-x0)}return P[P.length-1][1]}
 const BPB=()=>st.item?.time?.[0]||4;
-const nPages=()=>Math.max(1,Math.ceil(len()/(BPB()*PB)-1e-6));
-const pageOf=b=>Math.min(nPages()-1,Math.floor(b/(BPB()*PB)+1e-6));
+const nPages=()=>Math.max(1,Math.ceil((st.item?.bars||2)/PB-1e-6));
+const pageOf=b=>{const S=BS();let i=0;while(i+1<S.length-1&&S[i+1]<=b+1e-6)i++;return Math.min(nPages()-1,Math.floor(i/PB))};
 function drawTab(){
  const L=len(),bpb=BPB(),np=nPages();if(!(st.page<np))st.page=0;
- const a=st.page*bpb*PB,z=Math.min(L,a+bpb*PB),inR=b=>b>=a-1e-6&&b<z-1e-6;
+ const S=BS(),NB=S.length-1,a=S[st.page*PB],z=S[Math.min(NB,(st.page+1)*PB)],inR=b=>b>=a-1e-6&&b<z-1e-6;
  const notes=T.notes.map((n,i)=>[n,i]).filter(([n])=>inR(n[0]));
- const bars=[];for(let b=a;b<=z+1e-6;b+=bpb)bars.push(b);
+ const bars=S.filter(b=>b>=a-1e-6&&b<=z+1e-6);
  const keys=[...new Set([...bars,...notes.map(([n])=>+n[0].toFixed(4))])].sort((p,q)=>p-q);
  const need=b=>{let e=0;for(const[n]of notes)if(Math.abs(n[0]-b)<1e-4){const t=n[4]||{};if(t.g!=null||t.sli)e=Math.max(e,18);if(String(n[3]).length>1)e=Math.max(e,6);if(t.b||t.pb||t.v)e=Math.max(e,10)}return e};
  const isBar=b=>bars.some(x=>Math.abs(x-b)<1e-6),hasNote=b=>notes.some(([n])=>Math.abs(n[0]-b)<1e-4);
@@ -489,12 +493,13 @@ function drawTab(){
  let h='';
  for(let s=1;s<=6;s++)h+=`<line x1="40" y1="${ty(s)}" x2="${TW-15}" y2="${ty(s)}" stroke="var(--line)" stroke-width="1.5"/>`;
  for(const b of bars){const xb=b<=a+1e-6?40:b>=z-1e-6?TW-15:tx(b)-(hasNote(b)?16:0);h+=`<line x1="${xb}" y1="${ty(1)}" x2="${xb}" y2="${ty(6)}" stroke="var(--mute)" stroke-width="1.5"/>`;
-  if(b<z-1e-6)h+=`<text x="${xb+4}" y="${ty(6)+16}" font-size="10" fill="var(--mute)">${Math.round(b/bpb)+1}</text>`}
+  if(b<z-1e-6)h+=`<text x="${xb+4}" y="${ty(6)+16}" font-size="10" fill="var(--mute)">${S.findIndex(x=>Math.abs(x-b)<1e-6)+1}</text>`;
+  {const bi=S.findIndex(x=>Math.abs(x-b)<1e-6),g=SIG(bi),pg=bi>0?SIG(bi-1):null;if(b<z-1e-6&&(st.item.meter||g[0]!==4||g[1]!==4)&&(b<=a+1e-6||!pg||pg[0]!==g[0]||pg[1]!==g[1]))h+=`<text x="${xb+4}" y="${ty(1)-6}" font-size="11" font-weight="700" fill="var(--teal)">${g[0]}/${g[1]}</text>`}}
  const chs=T.chords.filter(c=>inR(c.b));const prevC=T.chords.filter(c=>c.b<a-1e-6).pop();if(prevC&&!chs.some(c=>Math.abs(c.b-a)<1e-6))chs.unshift({...prevC,b:a});
  for(const c of chs)h+=`<text x="${Math.max(44,tx(c.b)-8)}" y="18" font-size="15" fill="var(--ink)">${esc(chName(c))}</text>`;
  const prevOn={};for(const[n,i]of T.notes.map((n,i)=>[n,i]).filter(([n])=>n[0]<a-1e-6).sort((p,q)=>p[0][0]-q[0][0]))prevOn[n[2]]=n;
  notes.sort((p,q)=>p[0][0]-q[0][0]);
- for(const[n,i]of notes){const t=n[4]||{},x=tx(n[0]),y=ty(n[2]);const lab=t.x?'x':t.tap?`T${n[3]}`:t.ph?`${n[3]}ᴾᴴ`:t.th?`${n[3]}ᵀᴴ`:t.harm?`<${n[3]}>`:t.gh?`(${n[3]})`:n[3];
+ for(const[n,i]of notes){const t=n[4]||{},x=tx(n[0]),y=ty(n[2]);const lab=t.x?'x':t.tap?`T${n[3]}`:t.ph?`${n[3]}ᴾᴴ`:t.th?`${n[3]}ᵀᴴ`:t.harm?`<${n[3]}>`:(t.gh||t.tie)?`(${n[3]})`:n[3];
   if(t.g!=null)h+=`<text x="${x-19}" y="${y+4}" font-size="11" text-anchor="middle" fill="var(--mute)">${t.g}</text>`;
   if(t.sli)h+=`<text x="${x-17}" y="${y+4}" font-size="14" text-anchor="middle" fill="var(--mute)">${t.sli>0?'/':'\\'}</text>`;
   const p=prevOn[n[2]];const art=t.h?'h':t.p?'p':t.sl?(p&&p[3]<n[3]?'/':'\\'):(t.g!=null&&t.gt&&t.gt!=='pick'?(t.gt==='sl'?'':t.gt):'');
@@ -512,7 +517,7 @@ function drawTab(){
   const rest=(b,d)=>{while(d>.06){const v=snap(d);ev.push({b,r:1,v});b+=v[0];d-=v[0]}};
   for(let i=0;i<on.length;i++){const b=on[i];if(b-cur>.06){// silencios hasta la nota, partidos por tiempo
      let x=cur;while(b-x>.06){const e=Math.min(b,Math.floor(x+1e-6)+1);rest(x,e-x);x=e}}
-   const barEnd=a+Math.floor((b-a)/bpb+1e-6)*bpb+bpb,nx=Math.min(i+1<on.length?on[i+1]:z,barEnd);
+   const barEnd=S.find(x=>x>b+1e-6)??z,nx=Math.min(i+1<on.length?on[i+1]:z,barEnd);
    const own=Math.max(...G[b].map(n=>n[1]));let d=Math.min(nx-b,Math.max(own,.06));if(nx-b-d<.1)d=nx-b;
    const v=snap(d);ev.push({b,v});cur=b+v[0];if(nx-cur>.06&&i+1<on.length){}else cur=Math.max(cur,b+v[0])}
   if(z-cur>.06){let x=cur;while(z-x>.06){const e=Math.min(z,Math.floor(x+1e-6)+1);rest(x,e-x);x=e}}
@@ -540,8 +545,8 @@ function drawTab(){
  h+=`<line id="ph" x1="-10" y1="24" x2="-10" y2="${ty(6)+10}" stroke="var(--coral)" stroke-width="2.5"/>`;
  h+=`<text x="40" y="226" font-size="12" fill="var(--mute)">${OPEN.map(m=>['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'][m%12]).map((n,i)=>i?n:n.toLowerCase()).join(' ')} · de arriba abajo${OPEN[5]!==40?' · afinación '+(OPEN[5]===38?'Drop D':'especial'):''}</text>`;
  tab.innerHTML=h;
- const nav=$('tabNav');if(np>1){const b1=st.page*PB+1,b2=Math.min(Math.ceil(L/bpb),b1+PB-1);
-  nav.innerHTML=`<button data-d="-1" ${st.page?'':'disabled'}>‹</button><span>Compases ${b1}–${b2} de ${Math.ceil(L/bpb-1e-6)}</span><button data-d="1" ${st.page<np-1?'':'disabled'}>›</button>`;nav.classList.remove('hide')}
+ const nav=$('tabNav');if(np>1){const b1=st.page*PB+1,b2=Math.min(NB,b1+PB-1);
+  nav.innerHTML=`<button data-d="-1" ${st.page?'':'disabled'}>‹</button><span>Compases ${b1}–${b2} de ${NB}</span><button data-d="1" ${st.page<np-1?'':'disabled'}>›</button>`;nav.classList.remove('hide')}
  else{nav.innerHTML='';nav.classList.add('hide')}}
 
 // ---------- audio: muestras sintetizadas ----------
@@ -621,7 +626,7 @@ const cyc=()=>len()*(st.callResp?2:1);
 function scheduleCycle(c0){starts.push(c0);if(starts.length>6)starts.shift();
  if(st.snd!=='mute')for(const v of VOICES)playVoice(v,c0,spb,st.snd,gL);
  if(st.mode==='gen')scheduleBacking(c0,spb,cyc(),$('style').value);
- if(st.metro&&!(st.mode==='gen'&&$('style').value==='click'))for(let b=0;b<cyc();b++)click(c0+b*spb,b%(st.item?.time?.[0]||4)===0)}
+ if(st.metro&&!(st.mode==='gen'&&$('style').value==='click'))for(let b=0;b<cyc();b++)click(c0+b*spb,isBarB(b%len()))}
 function sched(){const now=ctx.currentTime;
  if(st.mode==='mp3'){const at=audio.currentTime;if(at+.3<lastAT){cycIdx=0}lastAT=at;
   const off=+$('tOff').value,cl=cyc()*60/(+$('tBpm').value);
