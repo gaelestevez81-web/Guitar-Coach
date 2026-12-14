@@ -1,4 +1,4 @@
-GUITAR COACH v2.0.0 — how to install
+GUITAR COACH v2.3.0 — how to install
 
 WHAT IS IN EACH ZIP
 - "Guitar Coach - GitHub.zip": ONLY the app (index.html, sw.js, manifest.json, icons, sonidos folder). No course content and no mp3s: this is the only thing that goes to GitHub.
@@ -16,6 +16,34 @@ WHAT IS INSIDE (860 items + 48 tracks)
 - Arpeggios (271): Mateus ASATONICS (40), Andy Timmons Electric Expression (77, Concepts 1–15 and 17), The Rock Arpeggio Roadmap (39), Will Johnson's Modern Arpeggios (27), 3 original exercises and 85 generated arpeggios (17 types × 5 positions).
 - Jamming (48 tracks): tempo, key and first downbeat worked out from the audio (if the file name had a key or BPM, that is used). Estimated ones are marked: adjust them in the app if something sounds off.
 
+WHAT'S NEW IN v2.3.0
+- The amp's speaker cabinet is now YOUR impulse response "IR_01 - MCK" (recorded from your own amp, the one you use with Fractal / Ampero), instead of the filter simulation. It is used by Electric 1 and Electric 2 in the three amp tones (Clean / Crunch / Jazz only change the EQ and drive before it, plus a gentle tone filter after it). If the IR can't be loaded, the app goes back to the filter simulation.
+- Note: since the IR is inside index.html, it is published with the app on GitHub.
+
+WHAT'S NEW IN v2.2.0
+- New lick sound "Electric 1" (now the default): Karoryfer "Black And Green Guitars" (green guitar), sampled on EVERY semitone from E2 to D6 (no re-pitching between samples), 2 velocities, plus real articulations: palm-muted notes use the library's muted "staccato" samples, and hammer-ons, pull-offs, tapping and slurred grace notes use its real hammer-on samples (no new pick attack).
+- The v2.1.0 guitar (Emilyguitar, flatwound strings) is still there as "Electric 2". Both go through the amp (Clean / Crunch / Jazz).
+- The chord comping in generated backings now uses Electric 1.
+- index.html is now about 9 MB (all samples inside, works offline).
+
+WHAT'S NEW IN v2.1.0 — REAL SAMPLED SOUNDS
+- New lick sound "Electric" (now "Electric 2"): a real electric guitar recorded note by note (Karoryfer "Emilyguitar", Epiphone with flatwound strings, a sample every 3 semitones from E2 to D6, 2 velocities), played through an amp chain: pre-EQ, soft saturation, speaker-cabinet simulation and reverb.
+- "Amp tone" for Electric: Clean / Crunch / Jazz (remembered on this device).
+- Bends, slides, vibrato, hammer-ons / pull-offs, grace notes and grace-note chains still sound as before (the sample is re-pitched in real time). Accented notes use the harder velocity. Dead notes (x) use real muted-string samples.
+- Generated backings now use real drums and bass in all 14 styles: a sampled drum kit (Karoryfer "Big Rusty Drums") and a sampled Jazz Bass (Karoryfer "Growlybass"). Jazz swing uses a jazz kit (Virtuosity Drums: ride, feathered kick, hi-hat pedal on 2 and 4). Disco uses an open hi-hat on the off-beats. The chord comping that used the synth clean tone now uses the sampled guitar (dry).
+- Metronome and count-in are unchanged. Guitar 1, Guitar 2, Clean tone (synth), Piano and Mute are still there.
+- All samples are inside index.html (about 2 MB more), so they work offline with no extra files. If they can't be decoded, the app falls back to the old synth sounds.
+- Approximations: palm mute on Electric 2 is a filter + short envelope (Electric 1 uses real muted samples, which are fretting-hand mutes, not a true palm mute); natural / tapped / pick harmonics are the sampled note filtered plus a sine partial (no harmonic samples); very long slides re-pitch one sample, so the timbre changes a little at the end.
+- Sample licences: all CC0 (public domain): Karoryfer Samples (Black And Green Guitars, Emilyguitar, Growlybass, Big Rusty Drums) and Virtuosity Drums (Versilian Studios + Karoryfer).
+
+WHAT'S NEW IN v2.0.2
+- 9 new generated backing styles: Ballad, Rock, Disco / dance, Hip-hop / lo-fi, Gospel shuffle, Reggae (one drop), Bossa nova, Jazz swing (walking bass + ride), plus the existing Funk, R&B, Neo-soul, Blues and Pop (14 in total with Metronome only).
+- Blues and swing styles now really swing the 8th notes (before, the blues hi-hat was straight).
+- The drum patterns follow the real bars (3/4, 5/4, 6/8), not blocks of 4 beats.
+
+WHAT'S NEW IN v2.0.1
+- Grace-note chains: several grace notes before one note (e.g. 11 p 10 h 11) are now drawn and played. R&B Pop 02 · Lick 5 and R&B Pop 04 · Lick 6 now have their ornaments exactly as in the PDF (they were simplified to one grace note). No simplification is left.
+
 WHAT'S NEW IN v2.0.0
 - Everything in English: menus, lick names, descriptions, scale names and "uncertain reading" notes.
 - Tabs (Licks / Chords / Arpeggios / Jamming) at the top centre, next to the title.
@@ -32,5 +60,4 @@ h, p, slides, bends (curves, prebend, release), vibrato, grace notes (also slurr
 
 IMPORTANT
 - Transcription rule: no note is simplified or removed. Anything that wasn't clear in the score is explained as "Uncertain reading" in each exercise: check it by ear against the original audio.
-- Known exception (to be fixed): R&B Pop 02 · Lick 5 and R&B Pop 04 · Lick 6 have multi-note ornaments drawn as a single grace note, because the app can only draw one grace note per note.
 - ⚑ "Sounds wrong" button: flag anything that doesn't feel right, then "Export flags" to review it.
